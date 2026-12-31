@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFE9D2">
+<title>Mailbox clock</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="signin" hidden>
+  <form id="login">
+    <h1>Mailbox clock</h1>
+    <input type="text" name="username" value="mailbox" autocomplete="username" hidden>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="main">Sign in</button>
+    <p class="error" id="login-error" role="alert"></p>
+  </form>
+</main>
+
+<main id="app" hidden>
+  <section id="write">
+    <div class="house">
+      <svg viewBox="0 0 480 416" aria-hidden="true">
+        <path d="M322 60H366V170L322 132Z" fill="#E3B67C"/><path d="M352 60H366V170L352 158Z" fill="#C9985F"/>
+        <rect x="314" y="50" width="60" height="13" rx="3" fill="#A97640"/><rect x="324" y="42" width="40" height="9" rx="3" fill="#B98900"/>
+        <path d="M328 44V34Q328 26 344 26Q360 26 360 34V44Z" fill="#E9B411"/><ellipse cx="344" cy="33" rx="16" ry="7" fill="#FFD545"/>
+        <g id="flag"><path d="M66 300V238H38V258H66" fill="#D9303A" stroke="#D9303A" stroke-width="7" stroke-linejoin="round"/></g><circle cx="66" cy="300" r="8" fill="#A81F26"/>
+        <path d="M74 196L240 52L406 196V392H74Z" fill="#EBC48D"/>
+        <path d="M190 112Q240 100 290 112M158 140Q240 126 322 140M126 168Q240 152 354 168" fill="none" stroke="#D3A468" stroke-width="1.5"/>
+        <path d="M240 34L428 198V222L240 58L52 222V198Z" fill="#A06D38"/>
+        <rect x="36" y="388" width="408" height="28" rx="4" fill="#C08C50"/><rect x="88" y="190" width="304" height="190" rx="14" fill="#B07C45"/>
+      </svg>
+      <div class="screen" id="screen" aria-label="How it will look on the clock">
+        <div class="letter" id="letter"><img id="letter-photo" alt="" hidden><p id="letter-text"></p></div>
+      </div>
+    </div>
+    <p id="status" class="quiet"></p>
+    <form id="compose">
+      <label for="text">Your letter</label>
+      <textarea id="text" rows="3" placeholder="Good morning!"></textarea>
+      <div class="row">
+        <label class="photo" id="photo-label"><input id="photo" type="file" accept="image/*"><span id="photo-name">Add a photo</span></label>
+        <button type="button" id="remove-photo" class="plain" hidden>Remove photo</button>
+        <span id="count" class="quiet"></span>
+      </div>
+      <button class="main" id="send">Send to the clock</button>
+      <p id="note" role="status"></p>
+    </form>
+  </section>
+  <section id="sent">
+    <h1>Sent letters</h1>
+    <ol id="list"></ol>
+    <p id="empty" class="quiet" hidden>Nothing sent yet. Your first letter will raise the flag.</p>
+    <button id="older" class="plain" hidden>Show older letters</button>
+    <button id="logout" class="plain">Sign out</button>
+  </section>
+</main>
+<noscript>This page needs JavaScript.</noscript>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
